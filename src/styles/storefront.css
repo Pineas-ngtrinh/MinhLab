@@ -1,0 +1,49 @@
+/* Nền của cửa hàng và các khu vực giới thiệu xưởng trên trang chủ. */
+.site-shell {
+  background-color: var(--background);
+}
+
+.site-shell [class~="bg-[#141A21]"],
+.site-shell [class~="bg-[#111216]"],
+.site-shell [class~="bg-[#0F141A]"] {
+  background-color: var(--surface);
+}
+
+.site-shell [class~="bg-[#1A222C]"] {
+  background-color: var(--surface-elevated);
+}
+
+.site-shell [class~="border-[#27313C]"],
+.site-shell [class~="border-[#35414E]"] {
+  border-color: var(--border);
+}
+
+.site-shell [class~="hover:bg-[#202A35]"]:hover {
+  background-color: var(--surface-hover);
+}
+
+.studio-shell {
+  background-color: var(--background);
+}
+
+.studio-shell .studio-hero {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--background-soft);
+}
+
+.studio-shell .studio-workshop {
+  background-color: var(--surface);
+}
+
+@media (min-width: 1024px) {
+  .studio-shell .studio-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 52%;
+    border-left: 1px solid rgba(244, 241, 234, 0.035);
+    background-color: var(--surface-elevated);
+    pointer-events: none;
+  }
+}

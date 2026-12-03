@@ -1,0 +1,87 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Next.js build output
+/.next/
+/.next-dev/
+/out/
+
+# Local PostgreSQL development data
+.local/
+
+# Production build artifacts
+/build
+/dist
+
+# Environment variables
+.env*
+!.env.example
+
+# System & Editor files
+.DS_Store
+*.pem
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Python cache (build scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Vercel
+.vercel
+
+# Generated outputs from optional model-authoring scripts
+/minhlab-lab-v1.glb
+/minhlab-mascot-v1.glb
+/minhlab-lab-preview.png
+/minhlab-mascot-detail.png
+/model-info.json
+/validation-report.json
+/result.json
+/dbml-error.log
+
+# Deployment templates contain no credentials.
+!deploy/.env.compose.example
+!deploy/.env.runtime.example
+/deploy/.cleanup-enabled
+.mcp.json
+# Local agent state and generated presentation outputs
+/.agentsroom/
+/outputs/
+
+# Local tooling and research data
+/.agents/
+/.serena/
+/assets/
+/training_lab/
+
+# Coursework and historical review artifacts
+/KIEM_TRA_OOAD/
+/docs/ooad/
+/docs/reviews/
+/docs/research/
+/docs/presentations/
+/*.docx
+/*.pptx
+/*.xlsx
+/*.drawio
+
+# Local logs, database dumps and release archives
+*.log
+*.dump
+*.sql.gz
+/*.zip
+/*.tar
+/*.tar.gz
