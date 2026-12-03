@@ -1,0 +1,9 @@
+[Unit]
+Description=Deliver approved staging notifications
+[Timer]
+OnActiveSec=3s
+OnUnitInactiveSec=12s
+AccuracySec=1s
+Unit=minhlab-worker@notifications.service
+[Install]
+WantedBy=timers.target

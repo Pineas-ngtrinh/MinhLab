@@ -1,0 +1,202 @@
+/* Kiểu trình bày riêng của phiếu kế hoạch trên màn hình và giấy A4. */
+:root {
+  color-scheme: light;
+  font-family: Arial,"Helvetica Neue",sans-serif;
+  color: #1c2228;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eef0f2;
+}
+
+.page {
+  max-width: 980px;
+  margin: 24px auto;
+  background: #fff;
+  padding: 34px 42px;
+  box-shadow: 0 2px 14px #0001;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 2px solid #202830;
+  padding-bottom: 18px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 24px 0 10px;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h4 {
+  font-size: 13px;
+  margin: 14px 0 4px;
+}
+
+.meta,.muted {
+  color: #5c6874;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.status {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border: 1px solid #c8a261;
+  height: max-content;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.metric {
+  border: 1px solid #dce1e5;
+  padding: 10px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.metric span {
+  font-size: 11px;
+  color: #5c6874;
+}
+
+ul {
+  padding-left: 20px;
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.run {
+  border-top: 1px solid #dce1e5;
+  padding: 14px 0;
+}
+
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.schedule div {
+  border-left: 2px solid #c8a261;
+  padding: 5px 8px;
+}
+
+.schedule dt {
+  font-size: 11px;
+  color: #5c6874;
+}
+
+.schedule dd {
+  font-size: 12px;
+  margin: 3px 0 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+th,td {
+  text-align: left;
+  border-bottom: 1px solid #dce1e5;
+  padding: 8px;
+  vertical-align: top;
+}
+
+th {
+  font-size: 11px;
+  color: #5c6874;
+}
+
+.blockers {
+  color: #a52820;
+}
+
+.warnings {
+  color: #805b17;
+}
+
+.notice {
+  border-top: 1px solid #dce1e5;
+  margin-top: 24px;
+  padding-top: 12px;
+  font-size: 11px;
+  color: #5c6874;
+  line-height: 1.6;
+}
+
+.toolbar {
+  max-width: 980px;
+  margin: 16px auto;
+  text-align: right;
+}
+
+.toolbar button {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 0;
+  background: #202830;
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+}
+
+[hidden] {
+  display: none !important;
+}

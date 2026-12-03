@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Mẫu in của xưởng. Trang quản trị điền dữ liệu vào các ô có thuộc tính data-field. -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kế hoạch sản xuất</title>
+  <link rel="stylesheet" href="/print/production-plan/plan.css">
+</head>
+<body>
+  <div class="toolbar"><button type="button">In hoặc lưu PDF</button></div>
+  <main class="page">
+    <header>
+      <div>
+        <h1>Phương án sản xuất · revision <span data-field="revision"></span></h1>
+        <p class="meta">Tạo bản in: <span data-field="generated"></span> · Dữ liệu không gồm thông tin cá nhân khách hàng</p>
+      </div>
+      <div class="status" data-field="status"></div>
+    </header>
+    <section class="summary">
+      <div class="metric"><strong data-field="orders"></strong><span>đơn hàng</span></div>
+      <div class="metric"><strong data-field="items"></strong><span>dòng sản phẩm</span></div>
+      <div class="metric"><strong data-field="jobs"></strong><span>mẻ in dự kiến</span></div>
+      <div class="metric"><strong data-field="hours"></strong><span>thời lượng máy ước tính</span></div>
+    </section>
+    <h2>Đơn cần đáp ứng</h2>
+    <ul data-field="order-list"></ul>
+    <h2 data-field="stock-heading">Cấp từ kho</h2>
+    <p data-field="no-stock" class="muted">Phương án không có dòng cấp kho.</p>
+    <table data-field="stock-table" hidden>
+      <thead><tr><th>Linh kiện / thành phẩm</th><th>Số lượng</th><th>Đơn phân bổ</th></tr></thead>
+      <tbody data-field="stock-list"></tbody>
+    </table>
+    <h2>Mẻ in và lịch dự kiến</h2>
+    <p data-field="no-jobs" class="muted">Không cần tạo mẻ in; nhu cầu được đáp ứng bằng tồn kho.</p>
+    <div data-field="job-list"></div>
+    <section data-field="blockers" class="blockers" hidden><h2>Cần xử lý trước khi duyệt</h2><ul></ul></section>
+    <section data-field="warnings" class="warnings" hidden><h2>Lưu ý</h2><ul></ul></section>
+    <p class="notice">Đây là phương án đề xuất theo dữ liệu tại thời điểm lập. Phương án chưa giữ tồn kho hoặc máy in cho đến khi được quản lý duyệt. Khi duyệt, hệ thống kiểm tra lại revision và nguồn lực; nhân viên vẫn phải ghi nhận thao tác thực tế. Không dùng bản in này thay cho lệnh vận hành đã duyệt.</p>
+  </main>
+  <template id="job">
+    <section class="run">
+      <h3 data-field="machine"></h3>
+      <p class="muted">Mã kiểm tra kỹ thuật: <span data-field="check"></span></p>
+      <dl class="schedule" hidden></dl>
+      <p class="muted" data-field="no-schedule">Lịch nguồn lực chưa được xác nhận.</p>
+      <h4>Phân bổ dự kiến</h4>
+      <ul data-field="allocations"></ul>
+    </section>
+  </template>
+</body>
+</html>
