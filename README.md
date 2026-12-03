@@ -55,7 +55,7 @@ TEST_RUNTIME_DATABASE_URL='postgresql://minhlab_app@127.0.0.1:<test-port>/postgr
 MINHLAB_TEST_DATABASE_DISPOSABLE=true npm run test:production
 ```
 
-Runner tạo và xóa database test; không trỏ các biến này vào cụm có dữ liệu cần giữ. Fixture không gửi email/Telegram hoặc chuyển tiền thật. GitHub Actions chạy check, unit test, PostgreSQL integration và build, rồi xuất gói source có manifest/checksum trong artifact `minhlab-source-<commit>`. Kết quả CI cần được xem trên tab Actions của đúng commit.
+Runner tạo và xóa database test; không trỏ các biến này vào cụm có dữ liệu cần giữ. Fixture không gửi email/Telegram hoặc chuyển tiền thật. GitHub Actions chạy audit dependency, check, unit test, PostgreSQL integration, build, kiểm tra image Docker chạy bằng user hạn quyền và HTTP smoke trên container, rồi xuất gói source có manifest/checksum trong artifact `minhlab-source-<commit>`. Kết quả CI cần được xem trên tab Actions của đúng commit.
 
 ## Triển khai bằng Docker Compose
 
