@@ -76,8 +76,9 @@ module.exports=async function({check,call, paymentReview,pool,admin,workshop,ope
  });
  await check('unconfirmed inventory and required accessories are explicit waiting states, never implicit zero',async()=>{
   itemIds=[await newOrder(2),await newOrder(1)];
-  // Make the FIFO fixture independent of earlier checkout scenarios sharing this disposable DB.
-  for (const [index,id] of itemIds.entries()) await pool.query("UPDATE orders SET placed_at=timestamptz '2001-01-01' + $2::int * interval '1 day' WHERE id=(SELECT order_id FROM order_items WHERE id=$1)",[id,index]);
+  // Keep FIFO fixtures before earlier checkout scenarios while respecting the configured planning cutoff.
+  const fixtureSince=require('../../src/server/production-scope.ts').productionPlanningSince();
+  for (const [index,id] of itemIds.entries()) await pool.query("UPDATE orders SET placed_at=$2::timestamptz + $3::int * interval '1 second' WHERE id=(SELECT order_id FROM order_items WHERE id=$1)",[id,fixtureSince,index]);
   let id=(await propose(itemIds,[])).id;
   assert.equal(Number((await pool.query("SELECT count(*) FROM telegram_outbox WHERE production_plan_id=$1 AND notification_type='PRODUCTION_PLAN_DRAFTED'",[id])).rows[0].count),1);
   let p=(await workspace()).plans.find(p=>p.id===id);assert.equal(p.status,'WAITING_DATA');assert(p.body.blockers.some(x=>x.startsWith('INVENTORY_UNKNOWN')));
@@ -418,7 +419,7 @@ module.exports=async function({check,call, paymentReview,pool,admin,workshop,ope
    assert(!s.items.some(i=>i.orderNumber.startsWith('FIXTURE-HIST-')&&i.orderNumber!=='FIXTURE-HIST-ACTIVE'),'completed historical rows must be excluded from snapshot');
    assert(s.items.length<100,`expected compact snapshot without 505 completed historical rows, got ${s.items.length}`);
   } finally {
-   process.env.MINHLAB_PRODUCTION_ORDERS_SINCE=prevSince;
+   if(prevSince===undefined) delete process.env.MINHLAB_PRODUCTION_ORDERS_SINCE; else process.env.MINHLAB_PRODUCTION_ORDERS_SINCE=prevSince;
    const orderIds=[...inserted.rows.map(r=>r.order_id),activeHist.order_id];
    const allItemIds=[...inserted.rows.map(r=>r.item_id),activeHist.item_id];
    await pool.query('DELETE FROM production_supplies WHERE order_item_id = ANY($1::uuid[])',[allItemIds]);
@@ -503,7 +504,7 @@ module.exports=async function({check,call, paymentReview,pool,admin,workshop,ope
    await ok({action:'DELETE_PLAN',id:secondPlanId,revision:1},admin);
    await ok({action:'DELETE_PLAN',id:replacementId,revision:1},admin);
   } finally {
-   process.env.MINHLAB_PRODUCTION_ORDERS_SINCE=prevSince;
+   if(prevSince===undefined) delete process.env.MINHLAB_PRODUCTION_ORDERS_SINCE; else process.env.MINHLAB_PRODUCTION_ORDERS_SINCE=prevSince;
    if(prevEnabled===undefined) delete process.env.MINHLAB_PRODUCTION_WORKER_ENABLED; else process.env.MINHLAB_PRODUCTION_WORKER_ENABLED=prevEnabled;
    if(prevMin===undefined) delete process.env.MINHLAB_BATCH_MIN_ORDERS; else process.env.MINHLAB_BATCH_MIN_ORDERS=prevMin;
    if(prevHours===undefined) delete process.env.MINHLAB_BATCH_MAX_WAIT_HOURS; else process.env.MINHLAB_BATCH_MAX_WAIT_HOURS=prevHours;
