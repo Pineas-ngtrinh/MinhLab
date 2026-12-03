@@ -42,7 +42,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://localhost:3100
       MINHLAB_REQUIRE_EMAIL_VERIFICATION: 'false'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
