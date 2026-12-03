@@ -71,6 +71,5 @@ To regenerate synthetic fixtures (use the training Python environment with NumPy
 python3 scripts/quote/generate-v3-fixtures.py --model-dir /absolute/path/to/model_improved_v3
 ```
 
-`model_params.json` is the historical v1 snapshot and is no longer imported by the
-website. `model_v3_metadata.json` records the historical v3 provenance; it does not
+`model_v3_metadata.json` records the historical v3 provenance; it does not
 describe the new default model's training or accuracy.
