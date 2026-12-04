@@ -63,15 +63,15 @@ jobs:
             } finally { await pool.end(); }
           })().catch(error => { process.stderr.write(error.message + '\n'); process.exitCode = 1; });
           NODE
-      - run: npm run check
-      - run: npm run test:unit
-      - run: npm run test:production
       - name: Export and verify clean submission database
         env:
           MINHLAB_ENV_FROM_PROCESS: 'true'
         run: |
           node scripts/database/prepare-submission.cjs
           rm scripts/database/prepare-submission.cjs
+      - run: npm run check
+      - run: npm run test:unit
+      - run: npm run test:production
       - run: npm run build
       - name: Build production container
         run: |

@@ -92,7 +92,14 @@ async function main() {
     const filename = path.join(root, 'database/minhlab.sql');
     fs.writeFileSync(filename, sql);
     run('psql', ['-X', '--dbname=' + urlFor(databases[1]), '--set=ON_ERROR_STOP=1', '--file=' + filename]);
-    assert.equal(dump(databases[0], true), dump(databases[1], true), 'Restored schema must match migrations');
+    const sourceSchema = dump(databases[0], true);
+    const restoredSchema = dump(databases[1], true);
+    if (sourceSchema !== restoredSchema) {
+      fs.writeFileSync('/tmp/minhlab-schema-source.sql', sourceSchema);
+      fs.writeFileSync('/tmp/minhlab-schema-restored.sql', restoredSchema);
+      console.log(spawnSync('diff', ['-u', '/tmp/minhlab-schema-source.sql', '/tmp/minhlab-schema-restored.sql'], { encoding: 'utf8' }).stdout);
+    }
+    assert.equal(createHash('sha256').update(sourceSchema).digest('hex'), createHash('sha256').update(restoredSchema).digest('hex'), 'Restored schema must match migrations');
     assert.deepEqual(await inventory(restored), before, 'All restored rows must match');
     assert.deepEqual(await sequences(restored), await sequences(source), 'Sequences must retain their values');
     const rejected = spawnSync('psql', ['-X', '--dbname=' + urlFor(databases[1]), '--set=ON_ERROR_STOP=1', '--file=' + filename], { encoding: 'utf8' });
