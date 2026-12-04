@@ -9,7 +9,6 @@ const root = process.cwd();
 const { resolveProductionTestTarget } = require(path.join(root, 'scripts/lib/production-test-target.cjs'));
 const { sourceUrl } = resolveProductionTestTarget(process.env);
 const databases = ['minhlab_submission_source', 'minhlab_submission_restore'];
-const created = [];
 const pools = [];
 const quote = value => '"' + value.replaceAll('"', '""') + '"';
 const urlFor = name => { const url = new URL(sourceUrl); url.pathname = '/' + name; return url.href; };
@@ -66,8 +65,9 @@ async function sequences(pool) {
 async function main() {
   try {
     assert.equal(process.env.GITHUB_ACTIONS, 'true');
+    assert.equal(process.env.MINHLAB_EXTERNAL_TEST_DATABASE_LIFECYCLE, 'true');
     assert.match((await control.query("SELECT current_setting('data_directory') AS directory")).rows[0].directory, /^\/var\/lib\/postgresql\/data\/?$/);
-    for (const name of databases) { await control.query(`CREATE DATABASE ${quote(name)}`); created.push(name); }
+    for (const name of databases) await control.query(`CREATE DATABASE ${quote(name)}`);
     const source = new Pool({ connectionString: urlFor(databases[0]) }); pools.push(source);
     const restored = new Pool({ connectionString: urlFor(databases[1]) }); pools.push(restored);
     script('scripts/database/db-migrate.cjs', databases[0]);
@@ -131,7 +131,7 @@ async function main() {
     console.log('DB_SUBMISSION_SQL_COMPLETE');
   } finally {
     for (const pool of pools) await pool.end();
-    for (const name of created.reverse()) await control.query(`DROP DATABASE ${quote(name)} WITH (FORCE)`);
+    // GitHub removes the whole disposable service after the job, once pools have drained.
     await control.end();
   }
 }
