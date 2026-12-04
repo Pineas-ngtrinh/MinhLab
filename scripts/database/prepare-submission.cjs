@@ -40,6 +40,12 @@ function dump(database, schemaOnly = false) {
     ...(schemaOnly ? ['--schema-only'] : ['--column-inserts'])]));
 }
 
+function canonicalSchema(sql) {
+  // PostgreSQL rewrites varchar-array casts to per-literal text casts after restore.
+  return sql.replace(/\(ARRAY\[((?:'(?:[^']|'')*'::character varying)(?:,\s*'(?:[^']|'')*'::character varying)*)\]\)::text\[\]/g,
+    (_, items) => 'ARRAY[' + items.replace(/('(?:[^']|'')*'::character varying)/g, '($1)::text') + ']');
+}
+
 async function inventory(pool) {
   const tables = (await pool.query("SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename")).rows.map(row => row.tablename);
   const data = {};
@@ -92,8 +98,8 @@ async function main() {
     const filename = path.join(root, 'database/minhlab.sql');
     fs.writeFileSync(filename, sql);
     run('psql', ['-X', '--dbname=' + urlFor(databases[1]), '--set=ON_ERROR_STOP=1', '--file=' + filename]);
-    const sourceSchema = dump(databases[0], true);
-    const restoredSchema = dump(databases[1], true);
+    const sourceSchema = canonicalSchema(dump(databases[0], true));
+    const restoredSchema = canonicalSchema(dump(databases[1], true));
     if (sourceSchema !== restoredSchema) {
       fs.writeFileSync('/tmp/minhlab-schema-source.sql', sourceSchema);
       fs.writeFileSync('/tmp/minhlab-schema-restored.sql', restoredSchema);
