@@ -59,7 +59,8 @@ async function sequences(pool) {
 
 async function main() {
   try {
-    assert.equal((await control.query('SELECT inet_server_addr()::text AS address')).rows[0].address, '127.0.0.1');
+    assert.equal(process.env.GITHUB_ACTIONS, 'true');
+    assert.match((await control.query("SELECT current_setting('data_directory') AS directory")).rows[0].directory, /^\/var\/lib\/postgresql\/data\/?$/);
     for (const name of databases) { await control.query(`CREATE DATABASE ${quote(name)}`); created.push(name); }
     const source = new Pool({ connectionString: urlFor(databases[0]) }); pools.push(source);
     const restored = new Pool({ connectionString: urlFor(databases[1]) }); pools.push(restored);
